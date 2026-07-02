@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vihan Sharma · Razorpay Senior PM Application</title>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #0A1830;
+    --paper: #FFFFFF;
+    --paper-dim: #F5F8FC;
+    --navy-deep: #041640;
+    --navy-mid: #0A2A66;
+    --blue: #1354FA;
+    --blue-dim: rgba(19,84,250,0.08);
+    --blue-glow: rgba(19,84,250,0.35);
+    --teal: #00D2B4;
+    --line: #E4E9F2;
+    --line-dark: rgba(255,255,255,0.12);
+    --mid: #55637A;
+    --on-dark: #A9B8D6;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Inter', sans-serif;
+    overflow-x: hidden;
+  }
+
+  ::selection { background: var(--blue); color: white; }
+
+  /* Nav */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 56px;
+    background: rgba(255,255,255,0.85);
+    backdrop-filter: blur(14px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-logo {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--blue);
+    letter-spacing: 1.5px;
+    font-weight: 600;
+  }
+  .nav-links { display: flex; gap: 32px; list-style: none; }
+  .nav-links a {
+    font-size: 12px;
+    letter-spacing: 0.5px;
+    color: var(--mid);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--blue); }
+
+  /* ====== HERO (deep navy) ====== */
+  #hero {
+    background: var(--navy-deep);
+    color: white;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: 130px 56px 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero-mesh {
+    position: absolute; inset: 0;
+    background:
+      radial-gradient(ellipse 700px 500px at 85% -10%, rgba(19,84,250,0.35), transparent 60%),
+      radial-gradient(ellipse 600px 500px at -10% 100%, rgba(0,210,180,0.18), transparent 60%);
+    pointer-events: none;
+  }
+
+  .hero-eyebrow {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--teal);
+    letter-spacing: 2px;
+    margin-bottom: 22px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.15s forwards;
+    position: relative; z-index: 2;
+  }
+  .hero-name {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(52px, 7.2vw, 104px);
+    line-height: 0.98;
+    letter-spacing: -1px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.3s forwards;
+    position: relative; z-index: 2;
+  }
+  .hero-name span {
+    background: linear-gradient(100deg, var(--blue), var(--teal));
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .hero-role {
+    font-size: 17px;
+    color: var(--on-dark);
+    font-weight: 300;
+    margin-top: 22px;
+    max-width: 620px;
+    line-height: 1.5;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.45s forwards;
+    position: relative; z-index: 2;
+  }
+
+  .stat-chips {
+    display: flex; gap: 12px; flex-wrap: wrap;
+    margin-top: 40px;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.6s forwards;
+    position: relative; z-index: 2;
+  }
+  .chip {
+    display: flex; align-items: center; gap: 10px;
+    padding: 11px 18px;
+    border: 1px solid var(--line-dark);
+    border-radius: 10px;
+    background: rgba(255,255,255,0.04);
+    transition: all 0.25s ease;
+  }
+  .chip:hover {
+    border-color: var(--blue);
+    background: rgba(19,84,250,0.12);
+    transform: translateY(-2px);
+  }
+  .chip-num {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: 21px;
+    color: var(--teal);
+    line-height: 1;
+  }
+  .chip-label { font-size: 11px; color: var(--on-dark); max-width: 108px; line-height: 1.35; }
+
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(22px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Ledger ticker — signature element */
+  .ledger {
+    position: relative; z-index: 2;
+    margin-top: 56px;
+    border-top: 1px solid var(--line-dark);
+    border-bottom: 1px solid var(--line-dark);
+    padding: 14px 0;
+    overflow: hidden;
+    opacity: 0;
+    animation: fadeUp 0.7s 0.75s forwards;
+  }
+  .ledger-track {
+    display: flex;
+    gap: 48px;
+    width: max-content;
+    animation: scrollLedger 32s linear infinite;
+  }
+  .ledger-row {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 12px;
+    color: var(--on-dark);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .ledger-row .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--teal); display: inline-block; }
+  .ledger-row b { color: white; font-weight: 500; }
+  @keyframes scrollLedger {
+    from { transform: translateX(0); }
+    to { transform: translateX(-50%); }
+  }
+
+  /* ====== SECTIONS ====== */
+  section.content { padding: 96px 56px; border-top: 1px solid var(--line); }
+  .section-label {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 11px;
+    color: var(--blue);
+    letter-spacing: 2px;
+    margin-bottom: 10px;
+    font-weight: 600;
+  }
+  .section-title {
+    font-family: 'Space Grotesk', sans-serif;
+    font-weight: 700;
+    font-size: clamp(34px, 4.2vw, 52px);
+    line-height: 1.05;
+    margin-bottom: 44px;
+    letter-spacing: -0.5px;
+  }
+
+  /* ====== THE ROLE ====== */
+  .role-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+  .role-card {
+    background: var(--paper-dim);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 26px;
+    transition: border-color 0.25s, transform 0.25s;
+  }
+  .role-card:hover { border-color: var(--blue); transform: translateY(-3px); }
+  .role-icon { font-size: 24px; margin-bottom: 12px; display: block; }
+  .role-card h3 { font-family: 'Space Grotesk', sans-serif; font-size: 15px; font-weight: 600; margin-bottom: 8px; }
+  .role-card p { font-size: 13px; color: var(--mid); line-height: 1.6; font-weight: 300; }
+
+  /* ====== WHY I FIT ====== */
+  .fit-table { width: 100%; border-collapse: collapse; }
+  .fit-table th {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--blue);
+    padding: 10px 18px; text-align: left;
+    border-bottom: 1px solid var(--line);
+  }
+  .fit-row { border-bottom: 1px solid var(--line); transition: background 0.2s; }
+  .fit-row:hover { background: var(--blue-dim); }
+  .fit-row td { padding: 20px 18px; vertical-align: top; }
+  .jd-excerpt { font-size: 13px; color: var(--mid); line-height: 1.6; font-style: italic; max-width: 340px; }
+  .jd-excerpt strong { color: var(--blue); font-style: normal; }
+  .fit-evidence { font-size: 13px; color: var(--ink); line-height: 1.65; font-weight: 400; }
+  .metric-chip {
+    display: inline-block;
+    background: var(--blue-dim);
+    border: 1px solid rgba(19,84,250,0.25);
+    color: var(--blue);
+    border-radius: 5px; padding: 2px 8px;
+    font-size: 10.5px;
+    font-family: 'IBM Plex Mono', monospace;
+    font-weight: 600;
+    margin: 4px 6px 0 0;
+    white-space: nowrap;
+  }
+
+  /* ====== EXPERIENCE ====== */
+  .exp-cards { display: flex; flex-direction: column; gap: 24px; }
+  .exp-card {
+    background: var(--paper-dim);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 34px;
+    position: relative;
+    overflow: hidden;
+    transition: border-color 0.25s;
+  }
+  .exp-card::after {
+    content: ''; position: absolute; left: 0; top: 0; bottom: 0; width: 3px;
+    background: linear-gradient(180deg, var(--blue), var(--teal));
+  }
+  .exp-card:hover { border-color: var(--blue); }
+  .exp-header {
+    display: flex; justify-content: space-between; align-items: flex-start;
+    margin-bottom: 22px; flex-wrap: wrap; gap: 12px;
+  }
+  .exp-company { font-family: 'Space Grotesk', sans-serif; font-size: 26px; font-weight: 700; letter-spacing: -0.5px; }
+  .exp-title { font-size: 13px; color: var(--blue); font-weight: 500; margin-top: 4px; }
+  .exp-tenure { font-family: 'IBM Plex Mono', monospace; font-size: 11px; color: var(--mid); text-align: right; }
+  .outcomes-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+    gap: 14px; margin-bottom: 22px;
+  }
+  .outcome-box { background: var(--paper); border: 1px solid var(--line); border-radius: 10px; padding: 15px; text-align: center; }
+  .outcome-num { font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 30px; color: var(--blue); display: block; }
+  .outcome-label { font-size: 10.5px; color: var(--mid); margin-top: 4px; line-height: 1.4; }
+  .exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 9px; }
+  .exp-bullets li { font-size: 13px; color: var(--mid); line-height: 1.65; font-weight: 300; padding-left: 18px; position: relative; }
+  .exp-bullets li::before { content: '→'; position: absolute; left: 0; color: var(--teal); font-weight: 600; }
+  .exp-bullets li strong { color: var(--ink); font-weight: 600; }
+
+  /* ====== SKILLS ====== */
+  .skills-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  .skill-block { background: var(--navy-deep); color: white; border-radius: 16px; padding: 30px; }
+  .skill-block-icon { font-size: 22px; margin-bottom: 10px; display: block; }
+  .skill-block h3 { font-family: 'Space Grotesk', sans-serif; font-size: 18px; font-weight: 600; margin-bottom: 20px; letter-spacing: 0.3px; }
+  .skill-bar-wrap { margin-bottom: 14px; }
+  .skill-bar-label { display: flex; justify-content: space-between; font-size: 12px; color: var(--on-dark); margin-bottom: 6px; }
+  .skill-bar-label span:last-child { font-family: 'IBM Plex Mono', monospace; color: var(--teal); font-size: 10.5px; }
+  .skill-bar-track { height: 3px; background: rgba(255,255,255,0.12); border-radius: 2px; overflow: hidden; }
+  .skill-bar-fill { height: 100%; background: linear-gradient(90deg, var(--blue), var(--teal)); width: 0; transition: width 1.1s cubic-bezier(0.16,1,0.3,1); }
+
+  /* honesty note */
+  .honest-note {
+    margin-top: 28px;
+    padding: 18px 22px;
+    border: 1px dashed var(--line);
+    border-radius: 12px;
+    font-size: 12.5px;
+    color: var(--mid);
+    line-height: 1.6;
+    max-width: 720px;
+  }
+  .honest-note b { color: var(--ink); }
+
+  /* Footer */
+  footer {
+    background: var(--navy-deep); color: white;
+    padding: 56px 56px; display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 16px;
+  }
+  .footer-name { font-family: 'Space Grotesk', sans-serif; font-size: 22px; font-weight: 700; }
+  .footer-sub { font-size: 12px; color: var(--on-dark); font-family: 'IBM Plex Mono', monospace; margin-top: 4px; }
+  .footer-cta {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: linear-gradient(100deg, var(--blue), var(--teal));
+    color: white; padding: 14px 26px; border-radius: 8px;
+    font-weight: 600; font-size: 13px; text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .footer-cta:hover { transform: translateY(-2px); box-shadow: 0 10px 28px rgba(19,84,250,0.4); }
+
+  .reveal { opacity: 0; transform: translateY(26px); transition: opacity 0.6s ease, transform 0.6s ease; }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  @media (max-width: 900px) {
+    .role-grid, .skills-grid { grid-template-columns: 1fr; }
+    nav, section.content, #hero, footer { padding-left: 24px; padding-right: 24px; }
+    .fit-table thead { display: none; }
+    .fit-row { display: flex; flex-direction: column; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; transition-duration: 0.01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-logo">VS · RAZORPAY 2026</div>
+  <ul class="nav-links">
+    <li><a href="#role">The Role</a></li>
+    <li><a href="#fit">Why I Fit</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+  </ul>
+</nav>
+
+<!-- ====== HERO ====== -->
+<section id="hero">
+  <div class="hero-mesh"></div>
+
+  <div class="hero-eyebrow">/ Application · Senior Product Manager · Razorpay</div>
+
+  <h1 class="hero-name">VIHAN<br><span>SHARMA</span></h1>
+
+  <p class="hero-role">Senior Product Manager · 10+ years owning large-scale platforms end-to-end · AI-native builder · Business owner mindset</p>
+
+  <div class="stat-chips">
+    <div class="chip"><span class="chip-num">10+</span><span class="chip-label">Years in product leadership</span></div>
+    <div class="chip"><span class="chip-num">220+</span><span class="chip-label">Sites in platform transformation owned</span></div>
+    <div class="chip"><span class="chip-num">791K</span><span class="chip-label">Members driven through a new growth vector</span></div>
+    <div class="chip"><span class="chip-num">7</span><span class="chip-label">Product managers mentored directly</span></div>
+    <div class="chip"><span class="chip-num">3</span><span class="chip-label">Multi-agent AI pipelines shipped</span></div>
+    <div class="chip"><span class="chip-num">200K</span><span class="chip-label">User experiment cohort, called early</span></div>
+  </div>
+
+  <div class="ledger">
+    <div class="ledger-track" id="ledgerTrack">
+      <!-- rows injected by JS, duplicated for seamless loop -->
+    </div>
+  </div>
+</section>
+
+<!-- ====== THE ROLE ====== -->
+<section class="content" id="role">
+  <div class="reveal">
+    <div class="section-label">/ 01 — What this role actually asks for</div>
+    <h2 class="section-title">The Role</h2>
+
+    <div class="role-grid">
+      <div class="role-card">
+        <span class="role-icon">🏛️</span>
+        <h3>Business Ownership, Not Feature Ownership</h3>
+        <p>This isn't about shipping features — it's about operating as a business owner for a major platform area: balancing customer needs, operational complexity, revenue impact, and long-term strategic bets in one seat.</p>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">🕸️</span>
+        <h3>Cross-Functional Influence at Scale</h3>
+        <p>Leading initiatives spanning multiple teams and systems, and influencing executive stakeholders and engineering leadership without relying on formal authority.</p>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">📈</span>
+        <h3>Insight-Led Direction</h3>
+        <p>Product direction has to come from strong market, customer, and data insight — not opinion. That means building scalable frameworks for prioritization, experimentation, and decision-making that outlast any one initiative.</p>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">🧑‍🏫</span>
+        <h3>Raising the PM Bar</h3>
+        <p>Mentoring PM1/PM2s and improving product management quality across the org is an explicit mandate — this is a seat that multiplies through other people, not just through personal output.</p>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">⚙️</span>
+        <h3>Platform &amp; Engineering Partnership</h3>
+        <p>Strong technical fluency and platform thinking, working closely with engineering leadership on architecture and platform evolution — a product owner who can hold a real technical conversation, not just a requirements writer.</p>
+      </div>
+      <div class="role-card">
+        <span class="role-icon">🚀</span>
+        <h3>New Growth Vectors</h3>
+        <p>Identifying new growth vectors, monetization opportunities, and ecosystem partnerships — this seat is expected to expand the business, not just maintain it.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ====== WHY I FIT ====== -->
+<section class="content" id="fit">
+  <div class="reveal">
+    <div class="section-label">/ 02 — Evidence mapped to the JD</div>
+    <h2 class="section-title">Why I Fit</h2>
+
+    <table class="fit-table">
+      <thead>
+        <tr><th>JD Requirement</th><th>My Evidence</th></tr>
+      </thead>
+      <tbody>
+        <tr class="fit-row">
+          <td><p class="jd-excerpt">"Own <strong>strategy and execution</strong> for a major business or platform area"</p></td>
+          <td><p class="fit-evidence">I own multi-quarter strategy and execution for a physical-to-digital platform transformation spanning a 220+ site network — redesigning the operating model end to end, balancing customer experience, operational complexity, and cost-to-serve as the business owner, not a delivery arm.<br><span class="metric-chip">220+ sites</span><span class="metric-chip">Multi-quarter ownership</span></p></td>
+        </tr>
+        <tr class="fit-row">
+          <td><p class="jd-excerpt">"Lead <strong>cross-functional initiatives</strong> spanning multiple teams and systems"</p></td>
+          <td><p class="fit-evidence">I lead an 18-member cross-functional team (product, engineering, QA, design, BA) with 7 PMs/POs reporting directly, coordinating across functions to deliver a single connected platform outcome.<br><span class="metric-chip">18-member team</span><span class="metric-chip">7 direct reports</span></p></td>
+        </tr>
+        <tr class="fit-row">
+          <td><p class="jd-excerpt">"Drive product direction through strong <strong>market, customer, and data insights</strong>"</p></td>
+          <td><p class="fit-evidence">100+ structured research interactions across three products, plus controlled experiments across 200,000+ users — including an 8-week A/B test I called early when the data showed no lift, redirecting investment before it was sunk.<br><span class="metric-chip">100+ research interactions</span><span class="metric-chip">200K user cohort</span></p></td>
+        </tr>
+        <tr class="fit-row">
+          <td><p class="jd-excerpt">"Build scalable frameworks for <strong>prioritization, experimentation, and decision-making</strong>"</p></td>
+          <td><p class="fit-evidence">Built a repeatable A/B testing framework used across onboarding and retention, and apply build-vs-buy decisioning as a standing practice — including deferring a platform build until core mechanics were validated by data, protecting real engineering capacity.<br><span class="metric-chip">Build-vs-buy discipline</span></p></td>
+        </tr>
+        <tr class="fit-row">
+          <td><p class="jd-excerpt">"<strong>Mentor PM1/PM2s</strong> and improve product management quality across the org"</p></td>
+          <td><p class="fit-evidence">Mentor 7 product managers directly, and authored an AI-adoption playbook with enablement workshops that trained 20+ practitioners — raising delivery quality and speed beyond my own initiatives.<br><span class="metric-chip">7 PMs mentored</span><span class="metric-chip">20+ trained</span></p></td>
+        </tr>
+        <tr class="fit-row">
+          <td><p class="jd-excerpt">"Influence <strong>executive stakeholders</strong> through structured communication and strategic thinking"</p></td>
+          <td><p class="fit-evidence">Author POVs and business cases across sectors — life sciences, finance, and loyalty/growth — that shape executive-level prioritization and secure investment for new initiatives.<br><span class="metric-chip">Cross-sector POVs</span></p></td>
+        </tr>
+        <tr class="fit-row">
+          <td><p class="jd-excerpt">"<strong>Strong technical fluency</strong> and <strong>platform thinking</strong>; partner with engineering leadership on architecture"</p></td>
+          <td><p class="fit-evidence">I partner closely with engineering on technical trade-offs and platform evolution — system interaction points, integration architecture, and build-vs-buy calls. I operate at the product-strategy layer in these conversations, not as an architect, and I'm direct about that distinction.<br><span class="metric-chip">Engineering partnership</span></p></td>
+        </tr>
+        <tr class="fit-row">
+          <td><p class="jd-excerpt">"Identify new <strong>growth vectors, monetization opportunities</strong>, and ecosystem partnerships"</p></td>
+          <td><p class="fit-evidence">Identified and built a new growth vector — a loyalty and monetization platform scaled from 10 to 220+ sites and 791K+ members in 7 months — designing tiering, referrals, and redemption economics end to end. Separately, integrated 6 third-party ecosystem APIs to replace a manual process that wouldn't scale.<br><span class="metric-chip">791K members</span><span class="metric-chip">6 ecosystem integrations</span></p></td>
+        </tr>
+        <tr class="fit-row">
+          <td><p class="jd-excerpt">Preferred: "<strong>AI-native product development</strong>"</p></td>
+          <td><p class="fit-evidence">Designed and shipped three multi-agent AI pipelines in production with MCP integration and human-in-the-loop review — cutting documentation and QA authoring cycles from weeks to days. This is AI-native by practice, not just strategy.<br><span class="metric-chip">3 pipelines shipped</span><span class="metric-chip">MCP integration</span></p></td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="honest-note">
+      <b>On the fintech-infrastructure preference:</b> my direct experience is in enterprise platforms, loyalty/growth systems, and a regulated healthcare product — not payments infrastructure. My closest touchpoint is an agentic-AI point-of-view I authored for the finance domain. I'm naming that gap directly rather than overstating it — what I bring instead is a strong track record of learning unfamiliar domains fast through structured research and data.
+    </div>
+  </div>
+</section>
+
+<!-- ====== EXPERIENCE ====== -->
+<section class="content" id="experience">
+  <div class="reveal">
+    <div class="section-label">/ 03 — Where I built this</div>
+    <h2 class="section-title">Experience</h2>
+
+    <div class="exp-cards">
+
+      <!-- Deloitte -->
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">DELOITTE DIGITAL</div>
+            <div class="exp-title">Product Manager II · Business Owner, Platform &amp; Growth</div>
+          </div>
+          <div class="exp-tenure">Dec 2020 – Present<br>Hyderabad, India</div>
+        </div>
+        <div class="outcomes-grid">
+          <div class="outcome-box"><span class="outcome-num">220+</span><div class="outcome-label">Sites in platform transformation owned end-to-end</div></div>
+          <div class="outcome-box"><span class="outcome-num">791K</span><div class="outcome-label">Members driven through a new loyalty growth vector</div></div>
+          <div class="outcome-box"><span class="outcome-num">7</span><div class="outcome-label">Product managers mentored directly</div></div>
+          <div class="outcome-box"><span class="outcome-num">200K</span><div class="outcome-label">User A/B cohort — called early, protected capacity</div></div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Own <strong>multi-quarter strategy and execution</strong> for a physical-to-digital platform transformation across a 220+ site network — redesigning the operating model to self-service, balancing customer experience, operational complexity, and cost-to-serve.</li>
+          <li>Mentor <strong>7 product managers directly</strong> and lead an 18-member cross-functional team; authored an AI-adoption playbook and ran enablement workshops training 20+ practitioners org-wide.</li>
+          <li>Identified and built a <strong>new growth vector</strong> — a loyalty platform scaled from 10 to 220+ sites and 791K+ members in 7 months — designing tiering, referrals, and monetization economics end-to-end.</li>
+          <li>Ran an 8-week A/B experiment at <strong>200K-user scale</strong> — found no significant lift, called it early, and redirected investment before it was sunk.</li>
+          <li>Partner closely with engineering on <strong>technical trade-offs and platform evolution</strong> — system interaction points, integration architecture, and build-vs-buy decisions under ambiguity.</li>
+          <li>Designed and shipped <strong>three multi-agent AI pipelines</strong> with MCP integration — story creation, documentation, and QA authoring — cutting cycles from weeks to days with human-in-the-loop review.</li>
+        </ul>
+      </div>
+
+      <!-- QuaQua -->
+      <div class="exp-card">
+        <div class="exp-header">
+          <div>
+            <div class="exp-company">QUAQUA</div>
+            <div class="exp-title">Product Owner · 4th team member · 0→1 &amp; Growth</div>
+          </div>
+          <div class="exp-tenure">Dec 2016 – Nov 2020<br>Hyderabad, India</div>
+        </div>
+        <div class="outcomes-grid">
+          <div class="outcome-box"><span class="outcome-num">1M+</span><div class="outcome-label">Monthly active users within year one</div></div>
+          <div class="outcome-box"><span class="outcome-num">6</span><div class="outcome-label">Ecosystem API integrations shipped</div></div>
+          <div class="outcome-box"><span class="outcome-num">+28%</span><div class="outcome-label">Session duration lift from a build-vs-buy call</div></div>
+          <div class="outcome-box"><span class="outcome-num">4</span><div class="outcome-label">Content channels launched in 30 days</div></div>
+        </div>
+        <ul class="exp-bullets">
+          <li>Joined as <strong>4th employee</strong>; owned strategy, roadmap, and delivery 0→1 to <strong>1M+ MAU within one year</strong> across Android, iOS, web, and VR.</li>
+          <li>Made a <strong>build-vs-buy call</strong> to build a proprietary itinerary engine, integrating <strong>6 third-party ecosystem APIs</strong> to replace a manual process that would not scale.</li>
+          <li>Diagnosed behavioral drop-offs through analytics, ran a second build-vs-buy evaluation, and launched QuaQua TV — driving a <strong>28% session-duration increase</strong>.</li>
+          <li>Mentored 4 analysts and presented roadmap and vision directly in investor and fundraising reviews.</li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ====== SKILLS ====== -->
+<section class="content" id="skills">
+  <div class="reveal">
+    <div class="section-label">/ 04 — What I bring</div>
+    <h2 class="section-title">Skills</h2>
+
+    <div class="skills-grid">
+
+      <div class="skill-block">
+        <span class="skill-block-icon">🏛️</span>
+        <h3>STRATEGIC OWNERSHIP</h3>
+        <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Multi-Quarter Strategy &amp; Roadmapping</span><span>Expert</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="94"></div></div></div>
+        <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Business Case &amp; Executive Communication</span><span>Expert</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="91"></div></div></div>
+        <div class="skill-bar-wrap"><div class="skill-bar-label"><span>PM Mentoring &amp; Enablement</span><span>Expert</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div></div>
+        <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Growth &amp; Monetization Design</span><span>Advanced</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="85"></div></div></div>
+      </div>
+
+      <div class="skill-block">
+        <span class="skill-block-icon">📊</span>
+        <h3>DATA &amp; EXPERIMENTATION</h3>
+        <div class="skill-bar-wrap"><div class="skill-bar-label"><span>A/B Experiment Design &amp; Analysis</span><span>Expert</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="92"></div></div></div>
+        <div class="skill-bar-wrap"><div class="skill-bar-label"><span>SQL &amp; Cohort Analysis</span><span>Advanced</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="82"></div></div></div>
+        <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Mixpanel &amp; Google Analytics</span><span>Advanced</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="84"></div></div></div>
+        <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Research Synthesis &amp; Go/No-Go Calls</span><span>Expert</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="93"></div></div></div>
+      </div>
+
+      <div class="skill-block">
+        <span class="skill-block-icon">🤖</span>
+        <h3>AI &amp; AUTOMATION</h3>
+        <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Agentic Workflow Design (MCP)</span><span>Expert</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="92"></div></div></div>
+        <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Multi-Agent Systems</span><span>Expert</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div></div>
+        <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Human-in-the-Loop Evaluation</span><span>Expert</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="88"></div></div></div>
+        <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Cursor · n8n · V0 · Figma Make</span><span>Advanced</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div></div>
+      </div>
+
+      <div class="skill-block">
+        <span class="skill-block-icon">⚙️</span>
+        <h3>ENGINEERING PARTNERSHIP</h3>
+        <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Technical Trade-off Discussions</span><span>Advanced</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="80"></div></div></div>
+        <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Build-vs-Buy Decisioning</span><span>Expert</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="90"></div></div></div>
+        <div class="skill-bar-wrap"><div class="skill-bar-label"><span>APIs &amp; Ecosystem Integration</span><span>Advanced</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="83"></div></div></div>
+        <div class="skill-bar-wrap"><div class="skill-bar-label"><span>Agile / SAFe Delivery</span><span>Expert</span></div><div class="skill-bar-track"><div class="skill-bar-fill" data-width="91"></div></div></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div>
+    <div class="footer-name">VIHAN SHARMA</div>
+    <div class="footer-sub">vihan1691@gmail.com · Hyderabad, India · +91-7032208045</div>
+  </div>
+  <a href="mailto:vihan1691@gmail.com" class="footer-cta">Let's Talk →</a>
+</footer>
+
+<script>
+  // Build ledger ticker rows (duplicated for seamless scroll)
+  const rows = [
+    '<span class="dot"></span><b>220+ sites</b> · platform transformation owned',
+    '<span class="dot"></span><b>791K</b> members · new growth vector, 7 months',
+    '<span class="dot"></span><b>200K</b> user cohort · experiment called early',
+    '<span class="dot"></span><b>7 PMs</b> mentored directly',
+    '<span class="dot"></span><b>3 AI pipelines</b> shipped · MCP integration',
+    '<span class="dot"></span><b>6 APIs</b> integrated · ecosystem partnerships',
+    '<span class="dot"></span><b>1M+ MAU</b> · 0→1 within one year'
+  ];
+  const track = document.getElementById('ledgerTrack');
+  const html = rows.map(r => `<div class="ledger-row">${r}</div>`).join('');
+  track.innerHTML = html + html; // duplicate for seamless loop
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('visible');
+        entry.target.querySelectorAll('.skill-bar-fill').forEach(bar => {
+          const w = bar.getAttribute('data-width');
+          setTimeout(() => { bar.style.width = w + '%'; }, 200);
+        });
+      }
+    });
+  }, { threshold: 0.1 });
+  reveals.forEach(r => observer.observe(r));
+</script>
+</body>
+</html>
